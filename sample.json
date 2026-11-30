@@ -1,0 +1,40 @@
+{
+  "parts": [
+    {
+      "name": "M3 screw",
+      "count": 6
+    },
+    {
+      "name": "Nylon spacer",
+      "count": 4
+    },
+    {
+      "name": "Cable clip",
+      "count": 5
+    }
+  ],
+  "bins": [
+    {
+      "name": "Deep drawer",
+      "capacity": 4,
+      "accepts": [
+        "M3 screw",
+        "Nylon spacer"
+      ]
+    },
+    {
+      "name": "Screw tray",
+      "capacity": 6,
+      "accepts": [
+        "M3 screw"
+      ]
+    },
+    {
+      "name": "Clip rack",
+      "capacity": 3,
+      "accepts": [
+        "Cable clip"
+      ]
+    }
+  ]
+}
