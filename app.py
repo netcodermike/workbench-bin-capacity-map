@@ -13,6 +13,8 @@ def positive_count(value):
 
 
 def indexed(rows):
+    if not isinstance(rows, list):
+        raise ValueError("Parts and bins must be lists")
     result = {}
     for row in rows:
         name = row["name"]
@@ -76,6 +78,7 @@ def allocate(data):
         for name in bins
     }
     return {
+        "free_slots": sum(capacities.values()) - placed,
         "placed": placed,
         "unplaced": {
             name: missing for name in parts
@@ -93,7 +96,7 @@ def main():
     parser.add_argument("input", type=Path)
     args = parser.parse_args()
     try:
-        report = allocate(json.loads(args.input.read_text(encoding="utf-8")))
+        report = allocate(json.loads(args.input.read_text(encoding="utf-8-sig")))
     except (OSError, ValueError, TypeError, KeyError) as error:
         parser.exit(2, f"{error}\n")
     print(json.dumps(report, indent=2))
